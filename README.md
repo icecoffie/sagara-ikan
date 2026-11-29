@@ -84,23 +84,6 @@ php -S localhost:8000
 
 Buka **http://localhost:8000** (publik) dan **http://localhost:8000/index.php/login** (staf).
 
----
-
-## Akun Demo
-
-Login staf: **http://localhost:8000/index.php/login** (atau `https://sagara.msync.my.id/index.php/login`).
-
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | `admin@sagararesto.app` | `Admin#2026` |
-| Manajer | `manajer@sagararesto.app` | `Manajer#2026` |
-| Kasir | `kasir@sagararesto.app` | `Kasir#2026` |
-| Pelayan | `pelayan@sagararesto.app` | `Pelayan#2026` |
-
-> Ganti password ini setelah deploy ke produksi.
-
----
-
 ## Keamanan
 
 - Query 100% **PDO prepared statements**.
