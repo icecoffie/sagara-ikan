@@ -11,8 +11,6 @@
 -- ============================================================
 
 SET FOREIGN_KEY_CHECKS = 0;
--- Use DELETE (not TRUNCATE) so re-seeding works on hosts that reject
--- TRUNCATE on tables referenced by a foreign key (MariaDB error #1701).
 DELETE FROM activity_logs;
 DELETE FROM order_items;
 DELETE FROM orders;
@@ -81,7 +79,9 @@ INSERT INTO `permissions` (`name`, `slug`, `resource`, `action`) VALUES
 ('Lihat Voucher',        'voucher.view',      'voucher',     'view'),
 ('Tambah Voucher',       'voucher.create',    'voucher',     'create'),
 ('Ubah Voucher',         'voucher.update',    'voucher',     'update'),
-('Hapus Voucher',        'voucher.delete',    'voucher',     'delete');
+('Hapus Voucher',        'voucher.delete',    'voucher',     'delete'),
+('Lihat Masukan',        'feedback.view',     'feedback',    'view'),
+('Hapus Masukan',        'feedback.delete',   'feedback',    'delete');
 
 -- ---------------- Role ↔ Permission ----------------
 -- Admin: every permission
@@ -99,6 +99,7 @@ SELECT 2, p.id FROM permissions p WHERE p.slug IN (
   'order.view',
   'kitchen.view','kitchen.update',
   'voucher.view','voucher.create','voucher.update','voucher.delete',
+  'feedback.view',
   'report.view','report.export'
 );
 

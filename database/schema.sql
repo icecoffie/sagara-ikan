@@ -1,16 +1,3 @@
--- ============================================================
---  Sagara Resto — Database Schema
---  Engine: MySQL / MariaDB (InnoDB, utf8mb4)
---
---  cPanel/phpMyAdmin: create the database first (via cPanel MySQL
---  Databases), SELECT it, then import this file. The CREATE DATABASE
---  lines below are commented out on purpose so the import works into
---  a database you already selected.
--- ============================================================
-
--- CREATE DATABASE IF NOT EXISTS `sagara_resto` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
--- USE `sagara_resto`;
-
 SET FOREIGN_KEY_CHECKS = 0;
 
 DROP TABLE IF EXISTS `activity_logs`;
@@ -213,6 +200,22 @@ CREATE TABLE `vouchers` (
     `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     UNIQUE KEY `uq_voucher_code` (`code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+--  Feedback: contact messages
+-- ------------------------------------------------------------
+
+CREATE TABLE `feedbacks` (
+    `id`         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `name`       VARCHAR(100) NOT NULL,
+    `email`      VARCHAR(150) NOT NULL,
+    `phone`      VARCHAR(30)  DEFAULT NULL,
+    `message`    TEXT NOT NULL,
+    `is_read`    TINYINT(1) NOT NULL DEFAULT 0,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_feedback_read` (`is_read`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------

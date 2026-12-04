@@ -24,6 +24,7 @@ class Router
         'reservation' => 'ReservationController',
         'order'       => 'OrderController',
         'kitchen'     => 'KitchenController',
+        'feedback'    => 'FeedbackController',
         'voucher'     => 'VoucherController',
         'user'        => 'UserController',
         'role'        => 'RoleController',

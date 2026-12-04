@@ -15,6 +15,7 @@ $nav = [
     ['kitchen', 'Dapur', 'flame-outline', 'kitchen.view'],
     ['reservation', 'Reservasi', 'calendar-outline', 'reservation.view'],
     ['table', 'Meja', 'restaurant-outline', 'table.view'],
+    ['feedback', 'Masukan', 'chatbubbles-outline', 'feedback.view'],
   ],
   'Katalog' => [
     ['menus', 'Menu', 'fast-food-outline', 'menu.view'],
@@ -31,6 +32,10 @@ $nav = [
   ],
 ];
 $flashes = flash();
+$feedbackUnread = 0;
+if (can('feedback.view')) {
+  try { $feedbackUnread = Feedback::unreadCount(); } catch (Throwable $e) { $feedbackUnread = 0; }
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -57,7 +62,8 @@ $flashes = flash();
         <div class="nav-group"><?= e($group) ?></div>
         <?php foreach ($visible as $l): [$route, $label, $icon] = $l; ?>
           <a class="nav-link <?= $seg === $route ? 'active' : '' ?>" href="<?= url($route) ?>" data-route="<?= e($route) ?>">
-            <ion-icon name="<?= e($icon) ?>"></ion-icon><span><?= e($label) ?></span><span class="nav-badge" data-badge="<?= e($route) ?>" hidden></span>
+            <?php $fb = ($route === 'feedback' && $feedbackUnread > 0); ?>
+            <ion-icon name="<?= e($icon) ?>"></ion-icon><span><?= e($label) ?></span><span class="nav-badge" data-badge="<?= e($route) ?>"<?= $fb ? '' : ' hidden' ?>><?= $fb ? (int) $feedbackUnread : '' ?></span>
           </a>
         <?php endforeach; ?>
       <?php endforeach; ?>

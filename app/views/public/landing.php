@@ -193,13 +193,14 @@
         <span class="pill">Kritik &amp; Saran</span>
         <h2 class="sec-title">Hubungi Kami</h2>
         <p class="sec-sub">Ada pertanyaan, reservasi, keluhan, atau saran? Kirim pesan lewat formulir di bawah dan tim kami akan segera membalas.</p>
-        <form class="contact-form" onsubmit="this.reset();alert('Terima kasih! Pesan Anda telah kami terima.');return false;">
-          <div class="field"><label for="c-nama">Nama</label><input type="text" id="c-nama" placeholder="Nama lengkap" required></div>
+        <form class="contact-form" method="post" action="<?= url('feedback/store') ?>">
+          <?= Csrf::field() ?>
+          <div class="field"><label for="c-nama">Nama</label><input type="text" id="c-nama" name="name" placeholder="Nama lengkap" required maxlength="100"></div>
           <div class="row2">
-            <div class="field"><label for="c-email">Email</label><input type="email" id="c-email" placeholder="nama@email.com" required></div>
-            <div class="field"><label for="c-telp">Telepon</label><input type="tel" id="c-telp" placeholder="08xxxxxxxxxx"></div>
+            <div class="field"><label for="c-email">Email</label><input type="email" id="c-email" name="email" placeholder="nama@email.com" required maxlength="150"></div>
+            <div class="field"><label for="c-telp">Telepon</label><input type="tel" id="c-telp" name="phone" placeholder="08xxxxxxxxxx" maxlength="30"></div>
           </div>
-          <div class="field"><label for="c-pesan">Pesan</label><textarea id="c-pesan" rows="4" placeholder="Tulis pesan, keluhan, atau saran kamu..." required></textarea></div>
+          <div class="field"><label for="c-pesan">Pesan</label><textarea id="c-pesan" name="message" rows="4" placeholder="Tulis pesan, keluhan, atau saran kamu..." required maxlength="1000"></textarea></div>
           <button type="submit" class="btn lg block"><ion-icon name="send-outline"></ion-icon> Kirim Pesan</button>
         </form>
       </div>
@@ -251,6 +252,23 @@
     </div>
   </footer>
 
+  <?php $rec = $menu ? $menu[array_rand($menu)] : null; ?>
+  <?php if ($rec): ?>
+  <div class="promo-pop" id="promoPop" hidden>
+    <div class="promo-card">
+      <button class="promo-close" id="promoClose" aria-label="Tutup"><ion-icon name="close-outline"></ion-icon></button>
+      <div class="promo-img"><img src="<?= e(menu_image_url($rec['image'])) ?>" alt="<?= e($rec['name']) ?>"></div>
+      <div class="promo-body">
+        <span class="promo-tag"><ion-icon name="sparkles-outline"></ion-icon> Rekomendasi Hari Ini</span>
+        <h3><?= e($rec['name']) ?></h3>
+        <p class="promo-price"><?= rupiah($rec['price']) ?></p>
+        <p class="promo-desc">Menu favorit pelanggan kami. Pesan sekarang, nikmati rasa laut terbaik!</p>
+        <a class="btn block" href="<?= url('menu/item/' . $rec['id']) ?>"><ion-icon name="restaurant-outline"></ion-icon> Lihat &amp; Pesan</a>
+      </div>
+    </div>
+  </div>
+  <?php endif; ?>
+
   <script>
     function toggleNav(btn){
       var links = document.getElementById('navLinks');
@@ -280,6 +298,26 @@
         var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
         rv.forEach(function (el) { io.observe(el); });
       } else { rv.forEach(function (el) { el.classList.add('in'); }); }
+    })();
+  </script>
+  <script>
+    (function () {
+      var pop = document.getElementById('promoPop');
+      if (!pop) return;
+      var KEY = 'sagara_promo_seen';
+      try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+      function close() {
+        pop.classList.remove('show');
+        setTimeout(function () { pop.hidden = true; }, 300);
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      }
+      setTimeout(function () {
+        pop.hidden = false;
+        requestAnimationFrame(function () { pop.classList.add('show'); });
+      }, 1400);
+      document.getElementById('promoClose').addEventListener('click', close);
+      pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     })();
   </script>
   <script src="<?= asset('assets/js/shop.js') ?>"></script>

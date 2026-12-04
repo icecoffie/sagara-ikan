@@ -235,6 +235,11 @@ table.data td.actions { white-space: nowrap; text-align: right; }
 .admin-toast b { color: #7cc6ff; }
 .admin-toast.hide { opacity: 0; transform: translateX(16px); }
 
+.detail-grid { display: grid; gap: 2px; }
+.detail-row { display: grid; grid-template-columns: 110px 1fr; padding: 9px 0; border-bottom: 1px solid var(--clr-border); font-size: 14px; }
+.detail-label { color: var(--clr-muted); font-weight: 600; }
+.message-box { background: var(--clr-bg); border: 1px solid var(--clr-border); border-radius: 10px; padding: 14px 16px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+
 /* Order bill breakdown */
 .bill { max-width: 360px; margin-left: auto; font-size: 14px; }
 .bill > div { display: flex; justify-content: space-between; padding: 5px 0; }
