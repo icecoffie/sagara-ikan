@@ -333,13 +333,13 @@ ul { list-style: none; }
 .value-card p { color: var(--muted); font-size: 14px; line-height: 1.6; }
 @media (max-width: 860px) { .stat-band { grid-template-columns: 1fr 1fr; } }
 
-.promo-pop { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 20px; background: rgba(10, 36, 64, .55); backdrop-filter: blur(4px); opacity: 0; transition: opacity .3s ease; }
-.promo-pop.show { opacity: 1; }
-.promo-card { position: relative; width: 100%; max-width: 380px; background: var(--surface); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); transform: translateY(24px) scale(.97); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-.promo-pop.show .promo-card { transform: translateY(0) scale(1); }
+.promo-pop { position: fixed; right: 20px; bottom: 20px; z-index: 2000; width: 320px; max-width: calc(100vw - 40px); opacity: 0; transform: translateY(24px); transition: opacity .35s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
+.promo-pop[hidden] { display: none; }
+.promo-pop.show { opacity: 1; transform: translateY(0); }
+.promo-card { position: relative; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
 .promo-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--ink); display: grid; place-items: center; font-size: 20px; cursor: pointer; box-shadow: var(--shadow-sm); }
 .promo-close:hover { background: #fff; }
-.promo-img { height: 190px; background: var(--bg); }
+.promo-img { height: 150px; background: var(--bg); }
 .promo-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .promo-body { padding: 22px 24px 26px; text-align: center; }
 .promo-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--grad); color: #fff; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 100px; }

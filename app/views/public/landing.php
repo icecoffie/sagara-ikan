@@ -252,18 +252,27 @@
     </div>
   </footer>
 
-  <?php $rec = $menu ? $menu[array_rand($menu)] : null; ?>
-  <?php if ($rec): ?>
+  <?php
+    $promo = [
+      'aktif'    => true,
+      'gambar'   => asset('assets/sarden.png'),
+      'nama'     => 'Sarden Samyang Gochujang',
+      'harga'    => 'Rp56.000',
+      'deskripsi'=> 'Menu favorit pelanggan kami. Pesan sekarang, nikmati rasa ikan terbaik!',
+      'tautan'   => url('menu'),
+    ];
+  ?>
+  <?php if ($promo['aktif']): ?>
   <div class="promo-pop" id="promoPop" hidden>
     <div class="promo-card">
-      <button class="promo-close" id="promoClose" aria-label="Tutup"><ion-icon name="close-outline"></ion-icon></button>
-      <div class="promo-img"><img src="<?= e(menu_image_url($rec['image'])) ?>" alt="<?= e($rec['name']) ?>"></div>
+      <button type="button" class="promo-close" id="promoClose" aria-label="Tutup"><ion-icon name="close-outline"></ion-icon></button>
+      <div class="promo-img"><img src="<?= e($promo['gambar']) ?>" alt="<?= e($promo['nama']) ?>"></div>
       <div class="promo-body">
         <span class="promo-tag"><ion-icon name="sparkles-outline"></ion-icon> Rekomendasi Hari Ini</span>
-        <h3><?= e($rec['name']) ?></h3>
-        <p class="promo-price"><?= rupiah($rec['price']) ?></p>
-        <p class="promo-desc">Menu favorit pelanggan kami. Pesan sekarang, nikmati rasa laut terbaik!</p>
-        <a class="btn block" href="<?= url('menu/item/' . $rec['id']) ?>"><ion-icon name="restaurant-outline"></ion-icon> Lihat &amp; Pesan</a>
+        <h3><?= e($promo['nama']) ?></h3>
+        <p class="promo-price"><?= e($promo['harga']) ?></p>
+        <p class="promo-desc"><?= e($promo['deskripsi']) ?></p>
+        <a class="btn block" href="<?= e($promo['tautan']) ?>"><ion-icon name="restaurant-outline"></ion-icon> Lihat &amp; Pesan</a>
       </div>
     </div>
   </div>
